@@ -1,0 +1,9 @@
+{
+    "name": "vue-trpc-better-auth-template",
+    "private": true,
+    "scripts": {
+        "first:setup": "(cd server && ([ -f .env ] || cp .env.example .env) && bun install) && (cd client && ([ -f .env ] || cp .env.example .env) && bun install) && docker compose up -d postgres && (cd server && bun run db:init)",
+        "dev:all": "bunx concurrently -k -n server,client -c cyan,green \"bun --cwd server run dev\" \"bun --cwd client run dev\"",
+        "start": "bun run first:setup && bun run dev:all"
+    }
+}
